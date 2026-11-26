@@ -1,14 +1,28 @@
 ---
 import { url } from "../lib/url";
 import Stars from "./Stars.astro";
+import Snow from "./Snow.astro";
+import Lights from "./Lights.astro";
+import FeaturedEvent from "./FeaturedEvent.astro";
+import Snowflake from "./Snowflake.astro";
 import SocialIcon from "./SocialIcon.astro";
 import { socials } from "../data/socials";
+import { christmas } from "../data/season";
 ---
 
-<section class="hero">
+<section class:list={["hero", { "hero--xmas": christmas }]}>
 	<Stars />
+	{christmas && <Snow />}
+	{christmas && <Lights />}
 
 	<div class="hero__content">
+		{christmas && (
+			<p class="hero__season">
+				<Snowflake />
+				Felices fiestas
+				<Snowflake />
+			</p>
+		)}
 		<h1 class="hero__title">Club de Software Libre @ UTEC</h1>
 		<p class="hero__subtitle">Comunidad de Desarrolladores y Software Libre</p>
 		<p class="hero__description">
@@ -25,6 +39,8 @@ import { socials } from "../data/socials";
 				</a>
 			))}
 		</div>
+
+		<FeaturedEvent />
 	</div>
 
 	<img class="hero__penguin hero__penguin--left" src={url("/images/penguins/left.svg")} alt="" />

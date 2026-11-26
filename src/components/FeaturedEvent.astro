@@ -1,0 +1,25 @@
+---
+import { featured } from "../data/season";
+
+const show = featured.date >= new Date();
+---
+
+{show && (
+	<a class="featured" href={featured.href} target="_blank" rel="noopener noreferrer">
+		<!-- taza humeante (lucide "coffee"): la chocolatada -->
+		<svg class="featured__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M10 2v2" /><path d="M14 2v2" /><path d="M6 2v2" />
+			<path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+		</svg>
+		<span class="featured__body">
+			<span class="featured__title">{featured.title}</span>
+			<span class="featured__meta">{featured.when} · {featured.where}</span>
+		</span>
+		<span class="featured__cta">
+			{featured.cta}
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M5 12h14M13 6l6 6-6 6" />
+			</svg>
+		</span>
+	</a>
+)}

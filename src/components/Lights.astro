@@ -1,0 +1,13 @@
+---
+// guirnalda de luces que cuelga en la parte superior del hero
+const bulbs = 28;
+---
+
+<div class="lights" aria-hidden="true">
+	<svg class="lights__wire" viewBox="0 0 1000 40" preserveAspectRatio="none">
+		<path d="M0 6 Q 35.7 30 71.4 6 T 142.8 6 T 214.2 6 T 285.6 6 T 357 6 T 428.4 6 T 499.8 6 T 571.2 6 T 642.6 6 T 714 6 T 785.4 6 T 856.8 6 T 928.2 6 T 1000 6" />
+	</svg>
+	<ul class="lights__row">
+		{Array.from({ length: bulbs }, (_, i) => <li class={`lights__bulb lights__bulb--${i % 4}`} />)}
+	</ul>
+</div>

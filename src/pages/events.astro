@@ -100,7 +100,7 @@ const entries = await Promise.all(
 
 							{event.data.link && (
 								<a class="log__link" href={event.data.link} target="_blank" rel="noopener noreferrer">
-									Ver publicación ↗
+									{upcoming ? "Inscribirme ↗" : "Ver publicación ↗"}
 								</a>
 							)}
 						</div>

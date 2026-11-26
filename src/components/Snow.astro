@@ -1,0 +1,25 @@
+---
+// copos de nieve en CSS puro; posiciones pseudoaleatorias pero estables entre builds
+const rand = (seed: number) => {
+	const x = Math.sin(seed * 9301 + 49297) * 233280;
+	return x - Math.floor(x);
+};
+
+const flakes = Array.from({ length: 48 }, (_, i) => ({
+	left: (rand(i + 1) * 100).toFixed(2),
+	size: (3 + rand(i + 101) * 5).toFixed(1),
+	duration: (9 + rand(i + 201) * 12).toFixed(1),
+	delay: (-rand(i + 301) * 20).toFixed(1),
+	drift: ((rand(i + 401) - 0.5) * 80).toFixed(0),
+	opacity: (0.35 + rand(i + 501) * 0.5).toFixed(2),
+}));
+---
+
+<div class="snow" aria-hidden="true">
+	{flakes.map((f) => (
+		<span
+			class="snow__flake"
+			style={`left:${f.left}%;width:${f.size}px;height:${f.size}px;opacity:${f.opacity};animation-duration:${f.duration}s;animation-delay:${f.delay}s;--drift:${f.drift}px;`}
+		/>
+	))}
+</div>

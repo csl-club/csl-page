@@ -1141,3 +1141,200 @@ img{
         grid-column: 1 / -1;
     }
 }
+
+/* ---------- temporada navideña (src/data/season.ts) ---------- */
+
+:root{
+    --xmas-red: #FF5A6E;
+    --xmas-green: #5BE39A;
+    --xmas-gold: #FFD166;
+    --xmas-ice: #9FE7FF;
+}
+
+.hero--xmas{
+    /* un toque de verde pino en la esquina opuesta al morado */
+    background:
+        radial-gradient(ellipse 60% 70% at 100% 0%, rgba(30, 120, 90, 0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 85% 120% at 0% 100%, var(--hero-gradient-a) 0%, #440F96 35%, var(--hero-gradient-b) 80%);
+    background-color: var(--hero-gradient-b);
+}
+
+.hero__season{
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-bottom: 1em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--xmas-gold);
+}
+
+/* nieve */
+.snow{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.snow__flake{
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    filter: blur(0.5px);
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes snowfall{
+    to{ transform: translate(var(--drift), max(100vh, 640px)); }
+}
+
+/* guirnalda de luces */
+.lights{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: clamp(28px, 2.6vw, 48px);
+    pointer-events: none;
+}
+
+.lights__wire{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgba(228, 232, 255, 0.35);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.lights__row{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+}
+
+.lights__bulb{
+    width: clamp(6px, 0.55vw, 10px);
+    height: clamp(9px, 0.8vw, 15px);
+    margin-top: clamp(8px, 0.9vw, 16px);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background-color: var(--bulb);
+    box-shadow: 0 2px 10px 2px var(--bulb);
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* la cuerda baja en el centro de cada tramo: alterno alturas para seguirla */
+.lights__bulb:nth-child(even){ margin-top: clamp(14px, 1.4vw, 26px); }
+
+.lights__bulb--0{ --bulb: var(--xmas-red); }
+.lights__bulb--1{ --bulb: var(--xmas-gold); animation-delay: -0.6s; }
+.lights__bulb--2{ --bulb: var(--xmas-green); animation-delay: -1.2s; }
+.lights__bulb--3{ --bulb: var(--xmas-ice); animation-delay: -1.8s; }
+
+@keyframes twinkle{
+    50%{ opacity: 0.35; box-shadow: 0 2px 4px 0 var(--bulb); }
+}
+
+/* evento destacado en el hero */
+.featured{
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1vw, 20px);
+    max-width: 100%;
+    margin-top: clamp(28px, 2.6vw, 48px);
+    padding: 0.7em 0.8em 0.7em 1em;
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    border-radius: 12px;
+    background-color: rgba(11, 12, 32, 0.45);
+    backdrop-filter: blur(6px);
+    color: var(--text-primary);
+    text-align: left;
+    text-decoration: none;
+    font-size: var(--fs-body);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.featured:hover{
+    border-color: var(--xmas-gold);
+    transform: translateY(-2px);
+}
+
+.hero__season .snowflake{
+    width: 1.1em;
+    height: 1.1em;
+}
+
+.featured__icon{
+    flex-shrink: 0;
+    width: 1.8em;
+    height: 1.8em;
+    color: var(--xmas-gold);
+}
+
+.featured__body{
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+}
+
+.featured__title{
+    font-weight: 600;
+}
+
+.featured__meta{
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    letter-spacing: var(--mono-spacing);
+    opacity: 0.75;
+}
+
+.featured__cta{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    margin-left: auto;
+    padding: 0.45em 0.8em;
+    border-radius: 6px;
+    background-color: var(--xmas-red);
+    color: #FFFFFF;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.featured__cta svg{
+    width: 0.8em;
+    height: 0.8em;
+}
+
+@media (max-width: 640px){
+    .featured{
+        flex-wrap: wrap;
+    }
+
+    .featured__cta{
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .snow__flake,
+    .lights__bulb{
+        animation: none;
+    }
+
+    /* sin animación, reparto los copos por todo el hero */
+    .snow__flake:nth-child(3n){ top: 20%; }
+    .snow__flake:nth-child(3n+1){ top: 50%; }
+    .snow__flake:nth-child(3n+2){ top: 80%; }
+}
